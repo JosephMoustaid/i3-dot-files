@@ -1,0 +1,235 @@
+
+
+# ===============================
+# Mod key and font
+# ===============================
+set $mod Mod4
+#font pango:FiraCode Nerd Font 11
+font pango:SF Pro Display 11
+# ===============================
+# Environment Variables
+# ===============================
+exec --no-startup-id setxkbmap -option
+exec --no-startup-id bash -c "export QT_QPA_PLATFORMTHEME=qt5ct"
+
+# ===============================
+# Terminal & launcher
+# ===============================
+# Golden spiral tiling
+#bindsym $mod+Return exec --no-startup-id ~/.config/i3/scripts/spiral.py && i3-sensible-terminal
+#bindsym $mod+Return exec alacrity
+#bindsym $mod+Return exec --no-startup-id ~/.config/i3/scripts/spiral.py && alacritty
+#bindsym $mod+Return exec --no-startup-id sh -c "~/.config/i3/scripts/spiral.py && alacritty"
+# Golden spiral: run split-decider script then open terminal
+bindsym $mod+Return exec --no-startup-id sh -c "~/.config/i3/scripts/spiral.sh && kitty"
+
+bindsym $mod+d exec rofi -show drun -show-icons
+
+# ===============================
+# Window gaps, border, and tiling style
+# ===============================
+gaps inner 8
+gaps outer 12
+default_border pixel 3
+floating_modifier $mod
+smart_borders on
+
+# Make dialogs floating
+for_window [window_type="dialog"] floating enable, border normal
+
+# ===============================
+# Focus and window movement
+# ===============================
+# Vim-style
+bindsym $mod+h focus left
+bindsym $mod+j focus down
+bindsym $mod+k focus up
+bindsym $mod+l focus right
+
+bindsym $mod+Shift+h move left
+bindsym $mod+Shift+j move down
+bindsym $mod+Shift+k move up
+bindsym $mod+Shift+l move right
+
+# Arrow keys
+bindsym $mod+Left  focus left
+bindsym $mod+Down  focus down
+bindsym $mod+Up    focus up
+bindsym $mod+Right focus right
+
+bindsym $mod+Shift+Left  move left
+bindsym $mod+Shift+Down  move down
+bindsym $mod+Shift+Up    move up
+bindsym $mod+Shift+Right move right
+
+# Swap containers
+bindsym $mod+Ctrl+h swap container left
+bindsym $mod+Ctrl+j swap container down
+bindsym $mod+Ctrl+k swap container up
+bindsym $mod+Ctrl+l swap container right
+
+# Splits
+bindsym $mod+v layout toggle split vertical
+#bindsym $mod+b layout toggle split horizontal
+bindsym $mod+z layout toggle split
+
+# Fullscreen, floating, tiling
+bindsym $mod+f fullscreen toggle
+bindsym $mod+Shift+Space floating toggle
+
+# Resize windows
+mode "resize" {
+    bindsym h resize shrink width 10 px or 10 ppt
+    bindsym j resize grow height 10 px or 10 ppt
+    bindsym k resize shrink height 10 px or 10 ppt
+    bindsym l resize grow width 10 px or 10 ppt
+    bindsym Return mode "default"
+    bindsym Escape mode "default"
+}
+bindsym $mod+r mode "resize"
+
+# Close windows
+bindsym $mod+Shift+q kill
+
+# ===============================
+# Workspaces
+# ===============================
+set $ws1 "1: "
+set $ws2 "2: "
+set $ws3 "3: "
+set $ws4 "4: "
+set $ws5 "5: "
+set $ws6 "6: "
+set $ws7 "7: "
+set $ws8 "8: "
+set $ws9 "9: "
+set $ws10 "10: "
+
+# Switch workspaces
+bindsym $mod+1 workspace $ws1
+bindsym $mod+2 workspace $ws2
+bindsym $mod+3 workspace $ws3
+bindsym $mod+4 workspace $ws4
+bindsym $mod+5 workspace $ws5
+bindsym $mod+6 workspace $ws6
+bindsym $mod+7 workspace $ws7
+bindsym $mod+8 workspace $ws8
+bindsym $mod+9 workspace $ws9
+bindsym $mod+0 workspace $ws10
+
+# Move windows to workspaces
+bindsym $mod+Shift+1 move container to workspace $ws1
+bindsym $mod+Shift+2 move container to workspace $ws2
+bindsym $mod+Shift+3 move container to workspace $ws3
+bindsym $mod+Shift+4 move container to workspace $ws4
+bindsym $mod+Shift+5 move container to workspace $ws5
+bindsym $mod+Shift+6 move container to workspace $ws6
+bindsym $mod+Shift+7 move container to workspace $ws7
+bindsym $mod+Shift+8 move container to workspace $ws8
+bindsym $mod+Shift+9 move container to workspace $ws9
+bindsym $mod+Shift+0 move container to workspace $ws10
+
+# ===============================
+# Window behavior
+# ===============================
+focus_follows_mouse yes
+focus_wrapping yes
+workspace_auto_back_and_forth yes
+default_orientation auto
+new_window normal
+new_float normal
+
+# ===============================
+# Reload, restart, exit
+# ===============================
+bindsym $mod+Shift+c reload
+bindsym $mod+Shift+r restart
+bindsym $mod+Shift+e exec "i3-msg exit"
+
+# ===============================
+# Autostart programs
+# ===============================
+exec --no-startup-id picom --config ~/.config/picom/picom.conf
+exec --no-startup-id dunst
+exec --no-startup-id nm-applet
+
+# ===============================
+# Master/Stack Tiling
+# ===============================
+exec_always --no-startup-id ~/.config/i3/i3-master-stack/i3-master-stack.py --master-size 0.6
+bindsym $mod+m exec ~/.config/i3/i3-master-stack/i3-master-stack.py toggle
+bindsym $mod+Shift+m exec ~/.config/i3/i3-master-stack/i3-master-stack.py rotate
+
+# ===============================
+# Window color + border styling
+# ===============================
+client.focused          #89b4fa #1e1e2e #ffffff #89b4fa
+client.focused_inactive #4c566a #1e1e2e #a9b1d6 #4c566a
+client.unfocused        #2e3440 #1e1e2e #a9b1d6 #2e3440
+client.urgent           #f38ba8 #1e1e2e #ffffff #f38ba8
+
+# ===============================
+# i3blocks status bar
+# ===============================
+bar {
+    status_command i3blocks -c ~/.config/i3blocks/config
+    position top
+    font pango:Hack Nerd Font 12
+    # font pango:Fira Code Nert Font 11
+    colors {
+        background #1e222a
+        statusline #ffffff
+        separator  #666666
+
+        focused_workspace  #88c0d0 #88c0d0 #2e3440
+        active_workspace   #4c566a #4c566a #d8dee9
+        inactive_workspace #3b4252 #3b4252 #d8dee9
+        urgent_workspace   #bf616a #bf616a #eceff4
+    }
+}
+
+# ===============================
+# WALLPAPER
+# ===============================
+# exec --no-startup-id sh -c 'sleep 1 && feh --bg-scale "~/Pictures/wallpaper/ultrawide-blue-5120x2880-19825.png"'
+# exec --no-startup-id ~/set-wallpaper.sh
+exec_always --no-startup-id feh --randomize --bg-fill ~/Pictures/wallpaper/wade-meng-LgCj9qcrfhI-unsplash.jpg
+# mac.jpg
+# Dynamic multi wallpaper
+# exec_always --no-startup-id ~/.local/bin/wallpaper-slideshow.sh
+
+# =================================
+# LOCK SCREEN 
+# =================================
+# bindsym $mod+Alt+L exec /usr/bin/i3lock-fancy
+#bindsym $mod+Alt+L exec "bash /usr/bin/i3lock-fancy"
+bindsym $mod+Mod1+l exec bash /usr/bin/i3lock-fancy
+
+# =================================
+# SCREEN SHOTS
+# =================================
+bindsym $mod+Shift+S exec flameshot gui -p ~/Pictures/Screenshots
+
+
+
+# =================================
+# REFRESH RATE
+# =================================
+exec --no-startup-id xrandr --output HDMI-0 --mode 1920x1080 --rate 100
+
+# ================================
+# Browser 
+# ================================
+bindsym $mod+b exec brave-browser
+
+# ===============================
+# NIGHT LIGHT
+# ===============================
+# Start Redshift with strong warm tint on login
+# exec --no-startup-id redshift -O 2500 -g 1.0:0.6:0.4
+
+# Toggle warm tint manually
+# bindsym $mod+Shift+n exec "redshift -O 4500 -g 1.0:0.6:0.4"   # turn on warm tint
+# bindsym $mod+Shift+b exec "redshift -x"                        # reset to normal colors
+bindsym $mod+Shift+n exec redshift -O 4500 -g 1.0:0.6:0.4   # turn on warm tint
+bindsym $mod+Shift+b exec redshift -x                        # reset to normal colors
